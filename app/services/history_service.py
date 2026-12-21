@@ -63,9 +63,9 @@ Standalone Question:
     return response.content.strip()
 
 
-def rewrite_question(question):
+def rewrite_question(question, conversation_id=None):
 
-    history = get_conversation()
+    history = get_conversation(conversation_id)
 
     # No conversation → nothing to rewrite
     if not history.strip():
