@@ -5,9 +5,9 @@ from app.services.memory_service import get_conversation
 from app.llm import load_llm
 
 
-def build_prompt(question, context):
+def build_prompt(question, context, conversation_id=None):
 
-    history = get_conversation()
+    history = get_conversation(conversation_id)
 
     return f"""
 You are an expert AI assistant answering questions from uploaded documents.
@@ -38,9 +38,9 @@ Answer:
 """
 
 
-def stream_answer(question, context):
+def stream_answer(question, context, conversation_id=None):
 
-    prompt = build_prompt(question, context)
+    prompt = build_prompt(question, context, conversation_id=conversation_id)
 
     llm = load_llm()
 

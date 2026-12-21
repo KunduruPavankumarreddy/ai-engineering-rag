@@ -8,7 +8,7 @@ from app.services.generation_service import stream_answer
 from app.services.history_service import rewrite_question
 
 
-def ask_question(question):
+def ask_question(question, conversation_id=None):
     """
     Process a user question through the complete RAG pipeline.
 
@@ -20,7 +20,7 @@ def ask_question(question):
     5. Generate streaming response
     """
 
-    add_message("user", question)
+    add_message("user", question, conversation_id=conversation_id)
 
     # -------------------------
     # Question Rewriting
@@ -28,7 +28,7 @@ def ask_question(question):
 
     rewrite_start = time.time()
 
-    rewritten_question = rewrite_question(question)
+    rewritten_question = rewrite_question(question, conversation_id=conversation_id)
 
     rewrite_time = time.time() - rewrite_start
 
@@ -70,7 +70,8 @@ def ask_question(question):
 
     stream = stream_answer(
         question,
-        context
+        context,
+        conversation_id=conversation_id
     )
 
     return (

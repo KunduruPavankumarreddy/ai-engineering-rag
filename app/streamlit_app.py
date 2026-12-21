@@ -99,6 +99,7 @@ if question:
         generation_start = time.time()
 
         answer = st.write_stream(stream)
+        add_message("assistant", answer)
         
         generation_time = time.time() - generation_start
 

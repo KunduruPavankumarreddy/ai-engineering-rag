@@ -31,7 +31,7 @@ def retrieve_documents_cached(
     docs = rerank_documents(
         question,
         docs,
-        top_k=2
+        top_k=config["k"]
     )
 
     logger.info(
