@@ -13,7 +13,7 @@ def hybrid_search(question, config):
     retriever = get_retriever()
 
     # Number of documents retrieved BEFORE reranking
-    candidate_k = max(config.get("k", 3), 10)
+    candidate_k = config.get("k", 3)
 
     # Apply query-router configuration
     search_config = config.copy()
