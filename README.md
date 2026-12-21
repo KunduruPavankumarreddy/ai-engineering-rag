@@ -212,7 +212,7 @@ This makes the retrieval stage more flexible than using the same configuration f
 | Sparse Retrieval | BM25 |
 | Reranking | Cross-Encoder |
 | Containerization | Docker |
-| Evaluation | DeepEval |
+
 ## Project Structure
 
 ```text
@@ -367,7 +367,7 @@ BM25 Index
 POST /query
 ```
 
-Processes a user question through the retrieval and generation pipeline.
+Processes a user question through the retrieval and generation pipeline. Send the optional `X-Conversation-ID` header to continue an existing API conversation. The response includes a `conversation_id` to reuse on subsequent requests; omitting the header starts a new conversation.
 ```text
 Question
  ↓
